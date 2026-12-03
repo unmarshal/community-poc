@@ -9,6 +9,9 @@
     "passkey",
     "password"
   ],
+  "features": {
+    "jobs": true
+  },
   "categories": [
     "Hiring",
     "Founders",
