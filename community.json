@@ -4,6 +4,7 @@
   "coordinatorUrl": "https://coord.proxeny.io/v1/c/community-poc",
   "directoryUrl": "https://stewards.unmarshal.dev",
   "manifestFingerprint": "d1b97b210f626a0f2afa88b6ff767d51ca841b921dd9fb84c3aa1b7d8ae72a94",
+  "onboardingMode": "invite-only",
   "unlockMethods": [
     "passkey",
     "password"
