@@ -10,6 +10,7 @@
     "passkey",
     "password"
   ],
+  "links": "disallow",
   "features": {
     "jobs": true
   },
