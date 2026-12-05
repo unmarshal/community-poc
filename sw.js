@@ -1,11 +1,12 @@
 // Leave community configuration, cross-origin APIs and public snapshots on the network.
-const SHELL = 'proxeny-shell-v8';
+const SHELL = 'proxeny-shell-9ef2a9b7';
 const ZK_CACHE = 'proxeny-zk-v1';
 const KEEP_CACHES = new Set([SHELL, ZK_CACHE]);
 
 const shellAssets = new Set([
   './', './index.html', './member.js', './style.css', './manifest.webmanifest',
   './icon-192.png', './icon-512.png',
+  './theme/tokens.css',
 ].map(path => new URL(path, self.registration.scope).href));
 
 // Content-pinned Semaphore Groth16 artifacts are public and immutable per release.
