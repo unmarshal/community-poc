@@ -1,155 +1,239 @@
-/* Neutral Reference Theme Tokens for the Proxeny Member PWA.
-   Zero external CDNs or bundled fonts: uses system sans + monospace stacks,
-   warm-stone paper light mode and warm-neutral charcoal dark mode matching site/.
-   Community deployments may replace this directory via the theme build contract. */
+/* Community theme: typography, palette, scale and rules.
+   Light is the primary mode. Dark applies when the member chooses it, or follows the system when no choice is stored. */
 
+@font-face { font-family: "Proxeny Serif"; src: url("fonts/proxeny-serif-roman.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Proxeny Serif"; src: url("fonts/proxeny-serif-italic.woff2") format("woff2"); font-weight: 400 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+/* ---------- Tokens that do not change with mode or width ---------- */
 :root {
-  color-scheme: light dark;
+  /* Families */
+  --font-text: "Proxeny Serif", "Iowan Old Style", Charter, Cambria, Georgia, serif;
+  --font-code: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  /* Typography */
-  --font-text: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-code: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  /* Weights. Nothing lighter than regular, nothing heavier than strong. */
   --weight-regular: 400;
   --weight-strong: 600;
   --weight-code-strong: 500;
-  --figures-text: normal;
-  --figures-table: tabular-nums;
 
-  /* Shape & rule weights */
-  --radius: 4px;
-  --radius-lg: 5px;
-  --radius-badge: 3px;
-  --rule-hair: 1px;
-  --rule-fine: 1px;
-  --rule-heavy: 2px;
-  --rule-region: 1px;
+  /* Figures */
+  --figures-text: oldstyle-nums proportional-nums;   /* running text, titles, labels */
+  --figures-table: lining-nums tabular-nums;         /* tables, counts, counters, anything in a column */
+
+  /* Type scale: narrow (phone). Each role: size / line / weight / tracking. */
+  --display-size: 2.5rem;      --display-line: 2.5rem;      --display-weight: 600;  --display-track: -0.022em;
+  --title-1-size: 1.75rem;     --title-1-line: 2rem;        --title-1-weight: 600;  --title-1-track: -0.014em;
+  --title-2-size: 1.375rem;    --title-2-line: 1.625rem;    --title-2-weight: 600;  --title-2-track: -0.008em;
+  --title-3-size: 1.125rem;    --title-3-line: 1.5rem;      --title-3-weight: 600;  --title-3-track: -0.002em;
+  --lead-size: 1.125rem;       --lead-line: 1.75rem;        --lead-weight: 400;     --lead-track: 0;
+  --body-size: 1rem;           --body-line: 1.5rem;         --body-weight: 400;     --body-track: 0;
+  --small-size: 0.875rem;      --small-line: 1.25rem;       --small-weight: 400;    --small-track: 0.004em;
+  --note-size: 0.8125rem;      --note-line: 1.125rem;       --note-weight: 400;     --note-track: 0.008em;
+  --label-size: 0.9375rem;     --label-line: 1.25rem;       --label-weight: 600;    --label-track: 0;
+  --caps-size: 0.9375rem;      --caps-line: 1.25rem;        --caps-weight: 600;     --caps-track: 0.07em;   /* all small capitals */
+  --lemma-size: 1.0625rem;     --lemma-line: 1.375rem;      --lemma-weight: 600;    --lemma-track: 0.055em; /* capital and small capitals */
+  --code-size: 0.875rem;       --code-line: 1.375rem;       --code-weight: 400;     --code-track: 0;
+  --code-large-size: 1.125rem; --code-large-line: 1.75rem;  --code-large-weight: 500;                       /* recovery words only */
+  --code-small-size: 0.75rem;  --code-small-line: 1.125rem;                                                 /* machine strings in a foot: versions, references, links on a card */
+  --hero-size: 4.5rem;         --hero-line: 4.5rem;         --hero-track: -0.03em;                          /* the website head only */
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Layout measures */
+  --margin: 20px;              /* page margin, narrow */
+  --measure: 37rem;            /* text column, wide: 592px */
+  --nav-column: 248px;         /* destination navigation, wide */
+  --note-column: 256px;        /* marginal notes, wide */
+  --gutter: 48px;
+  --gutter-note: 40px;
+  --control-height: 48px;
+  --target: 44px;              /* least touch target */
+  --topbar-height: 52px;
+  --bottombar-height: 56px;
+  --key-column: 7.5rem;        /* key column of stacked evidence rows */
+  --print-paper: #FFFFFF;      /* a printed sheet, shown as paper in either mode */
+
+  /* Shape */
+  --radius: 0px;                 /* one value; the only curve is the single-choice control */
+  --radius-lg: 0px;
+  --radius-badge: 0px;
+
+  /* Rule weights. Colour is applied where the rule is drawn. */
+  --rule-hair: 1px;            /* between siblings */
+  --rule-fine: 1px;            /* in ink: closes a table, outlines an object, closes a reported entry */
+  --rule-heavy: 2px;           /* in ink: opens a section or a table; marks the current item */
+  --rule-region: 4px;          /* in ink: closes the top bar, tops a sheet */
+  --rule-alarm: 2px;           /* in the accent: above and below a failed check */
+  --double-line: 2px;          /* the double rule that closes a verified entry: line, gap, line */
+  --double-gap: 2px;
+
+  /* Elevation: none. Layers are told apart by surface tone, an ink rule and the scrim. */
+  --elevation: none;
 
   /* Focus */
   --focus-width: 2px;
   --focus-offset: 2px;
 
-  /* Default community brand accents (overridden at runtime from community.json) */
-  --accent-light: #235a97;
-  --accent-dark: #6ea8e5;
-
-  /* Light Mode — Warm-Stone Paper */
-  --ground: #f7f6f4;
-  --surface: #efeeeb;
-  --well: #e6e4e0;
-  --input-ground: #fbfaf8;
-  --ink: #15171a;
-  --ink-2: #4e5156;
-  --ink-3: #686a6d;
-  --ink-held: #686a6d;
-  --on-ink: #f7f6f4;
-  --rule: #d6d5d1;
-  --rule-strong: #c4c5c6;
-
-  --accent: var(--accent-light);
-  --accent-2: color-mix(in srgb, var(--accent) 80%, #000000);
-  --on-accent: var(--ground);
-  --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
-  --accent-tint-strong: color-mix(in srgb, var(--accent) 15%, transparent);
-  --accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
-
-  --control-primary: var(--accent);
-  --control-primary-ink: var(--on-accent);
-  --control-primary-hover: var(--accent-2);
-  --focus: var(--control-primary);
-
-  --alarm: #a63232;
-  --on-alarm: #ffffff;
-  --alarm-tint: rgba(166, 50, 50, 0.09);
-  --alarm-line: rgba(166, 50, 50, 0.34);
-
-  --warn: #8b4c2d;
-  --warn-tint: rgba(139, 76, 45, 0.10);
-  --warn-line: rgba(139, 76, 45, 0.36);
-
-  --badge-bg: var(--accent-tint);
-  --badge-border: var(--accent-line);
-  --badge-ink: var(--accent);
-  --card-border-top: var(--rule-fine) solid var(--rule-strong);
+  /* Motion */
+  --motion-none: 0ms;          /* hover, press, selection, disclosure, change of page */
+  --motion-fade: 120ms;        /* scrim, sheet and dialog opacity */
+  --motion-sheet: 200ms;       /* sheet travel */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: linear;
 }
 
+/* ---------- Type scale: wide (desktop). Applies to anything marked "wide". ---------- */
+.wide {
+  --display-size: 3.5rem;      --display-line: 3.5rem;      --display-track: -0.026em;
+  --title-1-size: 2.25rem;     --title-1-line: 2.5rem;      --title-1-track: -0.018em;
+  --title-2-size: 1.625rem;    --title-2-line: 1.875rem;    --title-2-track: -0.01em;
+  --title-3-size: 1.1875rem;   --title-3-line: 1.625rem;
+  --lead-size: 1.1875rem;      --lead-line: 1.875rem;
+  --margin: 48px;
+  --control-height: 40px;
+  --target: 36px;
+  --key-column: 9rem;
+}
+/* A phone-width specimen inside a wide board returns to the narrow scale. */
+.narrow {
+  --display-size: 2.5rem;      --display-line: 2.5rem;      --display-track: -0.022em;
+  --title-1-size: 1.75rem;     --title-1-line: 2rem;        --title-1-track: -0.014em;
+  --title-2-size: 1.375rem;    --title-2-line: 1.625rem;    --title-2-track: -0.008em;
+  --title-3-size: 1.125rem;    --title-3-line: 1.5rem;
+  --lead-size: 1.125rem;       --lead-line: 1.75rem;
+  --margin: 20px;
+  --control-height: 48px;
+  --target: 44px;
+  --key-column: 7.5rem;
+}
+
+/* ---------- Colour: light (primary). Also applied to anything marked "on-paper" in either mode. ---------- */
+:root,
+.on-paper,
+:root[data-theme="dark"] .on-paper {
+  color-scheme: light;
+  --ground: #F4F2EC;           /* the page */
+  --surface: #FBFAF6;          /* fields, sheets, dialogs, objects that are handed over */
+  --well: #E9E6DD;             /* code blocks, held controls */
+  --ink: #15140F;              /* text, strong rules, primary control */
+  --ink-2: #45423A;            /* secondary text */
+  --ink-3: #666258;            /* placeholders and line numbers only; never a label that carries meaning */
+  --ink-held: #5C584E;         /* label of a held control, on the well */
+  --rule: #C9C4B5;             /* hairlines between siblings */
+  --rule-strong: #878274;      /* control boundaries */
+  --accent: #9E1B1E;           /* the one accent, which is also the danger colour */
+  --on-accent: #FBFAF6;
+  --accent-tint: transparent;
+  --accent-line: var(--rule-strong);
+  --on-ink: #F4F2EC;           /* text on a solid ink control */
+  --control-primary: var(--ink);
+  --control-primary-ink: var(--on-ink);
+  --control-primary-hover: var(--ink-2);
+  --alarm: #9E1B1E;
+  --on-alarm: #FBFAF6;
+  --alarm-tint: transparent;
+  --alarm-line: var(--alarm);
+  --warn: var(--ink);
+  --warn-tint: transparent;
+  --warn-line: var(--ink);
+  --badge-bg: transparent;
+  --badge-border: var(--rule-strong);
+  --badge-ink: var(--ink);
+  --card-border-top: var(--rule-heavy) solid var(--ink);
+  --input-ground: var(--surface);
+  --focus: #15140F;
+  --selection: #D8D1BC;
+  --selection-ink: #15140F;
+  --scrim: rgba(21, 20, 15, 0.5);
+}
+
+/* ---------- Colour: dark ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #0b0c0e;
-  --surface: #111316;
-  --well: #171a1e;
-  --input-ground: #0b0c0e;
-  --ink: #e8e6e1;
-  --ink-2: #b4b1aa;
-  --ink-3: #7d7a74;
-  --ink-held: #7d7a74;
-  --on-ink: #0b0c0e;
-  --rule: #23272d;
-  --rule-strong: #2e333a;
+  --ground: #121110;
+  --surface: #1C1B18;
+  --well: #0A0A09;
+  --ink: #E8E4D9;
+  --ink-2: #B6B1A4;
+  --ink-3: #8F8A7D;
+  --ink-held: #9C978A;
+  --rule: #383630;
+  --rule-strong: #757164;
+  --accent: #E5544B;
+  --on-accent: #121110;
+  --accent-tint: transparent;
+  --accent-line: var(--rule-strong);
+  --on-ink: #121110;
+  --control-primary: var(--ink);
+  --control-primary-ink: var(--on-ink);
+  --control-primary-hover: var(--ink-2);
+  --alarm: #E5544B;
+  --on-alarm: #121110;
+  --alarm-tint: transparent;
+  --alarm-line: var(--alarm);
+  --warn: var(--ink);
+  --warn-tint: transparent;
+  --warn-line: var(--ink);
+  --badge-bg: transparent;
+  --badge-border: var(--rule-strong);
+  --badge-ink: var(--ink);
+  --card-border-top: var(--rule-heavy) solid var(--ink);
+  --input-ground: var(--surface);
+  --focus: #E8E4D9;
+  --selection: #4B4737;
+  --selection-ink: #E8E4D9;
+  --scrim: rgba(0, 0, 0, 0.64);
+}
 
-  --accent: var(--accent-dark);
-  --accent-2: color-mix(in srgb, var(--accent) 78%, #ffffff);
-  --on-accent: var(--ground);
-  --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
-  --accent-tint-strong: color-mix(in srgb, var(--accent) 18%, transparent);
-  --accent-line: color-mix(in srgb, var(--accent) 42%, transparent);
-
-  --control-primary: var(--accent);
-  --control-primary-ink: var(--on-accent);
-  --control-primary-hover: var(--accent-2);
-  --focus: var(--control-primary);
-
-  --alarm: #e07070;
-  --on-alarm: #ffffff;
-  --alarm-tint: rgba(224, 112, 112, 0.12);
-  --alarm-line: rgba(224, 112, 112, 0.42);
-
-  --warn: #cf9c7c;
-  --warn-tint: rgba(207, 156, 124, 0.12);
-  --warn-line: rgba(207, 156, 124, 0.42);
-
-  --badge-bg: var(--accent-tint);
-  --badge-border: var(--accent-line);
-  --badge-ink: var(--accent);
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fade: 0ms; --motion-sheet: 0ms; }
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --ground: #0b0c0e;
-    --surface: #111316;
-    --well: #171a1e;
-    --input-ground: #0b0c0e;
-    --ink: #e8e6e1;
-    --ink-2: #b4b1aa;
-    --ink-3: #7d7a74;
-    --ink-held: #7d7a74;
-    --on-ink: #0b0c0e;
-    --rule: #23272d;
-    --rule-strong: #2e333a;
-
-    --accent: var(--accent-dark);
-    --accent-2: color-mix(in srgb, var(--accent) 78%, #ffffff);
-    --on-accent: var(--ground);
-    --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
-    --accent-tint-strong: color-mix(in srgb, var(--accent) 18%, transparent);
-    --accent-line: color-mix(in srgb, var(--accent) 42%, transparent);
-
-    --control-primary: var(--accent);
-    --control-primary-ink: var(--on-accent);
-    --control-primary-hover: var(--accent-2);
-    --focus: var(--control-primary);
-
-    --alarm: #e07070;
-    --on-alarm: #ffffff;
-    --alarm-tint: rgba(224, 112, 112, 0.12);
-    --alarm-line: rgba(224, 112, 112, 0.42);
-
-    --warn: #cf9c7c;
-    --warn-tint: rgba(207, 156, 124, 0.12);
-    --warn-line: rgba(207, 156, 124, 0.42);
-
-    --badge-bg: var(--accent-tint);
-    --badge-border: var(--accent-line);
-    --badge-ink: var(--accent);
+    --ground: #121110;
+    --surface: #1C1B18;
+    --well: #0A0A09;
+    --ink: #E8E4D9;
+    --ink-2: #B6B1A4;
+    --ink-3: #8F8A7D;
+    --ink-held: #9C978A;
+    --rule: #383630;
+    --rule-strong: #757164;
+    --accent: #E5544B;
+    --on-accent: #121110;
+    --accent-tint: transparent;
+    --accent-line: var(--rule-strong);
+    --on-ink: #121110;
+    --control-primary: var(--ink);
+    --control-primary-ink: var(--on-ink);
+    --control-primary-hover: var(--ink-2);
+    --alarm: #E5544B;
+    --on-alarm: #121110;
+    --alarm-tint: transparent;
+    --alarm-line: var(--alarm);
+    --warn: var(--ink);
+    --warn-tint: transparent;
+    --warn-line: var(--ink);
+    --badge-bg: transparent;
+    --badge-border: var(--rule-strong);
+    --badge-ink: var(--ink);
+    --card-border-top: var(--rule-heavy) solid var(--ink);
+    --input-ground: var(--surface);
+    --focus: #E8E4D9;
+    --selection: #4B4737;
+    --selection-ink: #E8E4D9;
+    --scrim: rgba(0, 0, 0, 0.64);
   }
 }

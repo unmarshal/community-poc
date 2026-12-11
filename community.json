@@ -1,24 +1,77 @@
 {
-  "deploymentId": "community-poc",
-  "communityName": "Community PoC",
-  "coordinatorUrl": "https://coord.proxeny.io/v1/c/community-poc",
-  "directoryUrl": "https://stewards.unmarshal.dev",
-  "manifestFingerprint": "d1b97b210f626a0f2afa88b6ff767d51ca841b921dd9fb84c3aa1b7d8ae72a94",
-  "pqManifestFingerprint": "086cd34884bc70355b32b719f9593bc22d52c465ba31a5fff92e7f1121837745",
-  "onboardingMode": "invite-only",
+  "protocolVersion": 2,
+  "deploymentId": "community-v2",
+  "communityName": "Proxeny Community",
+  "tagline": "A place to connect and exchange.",
+  "coordinatorUrl": "https://coord.proxeny.io",
+  "bootstrapUrl": "./bootstrap.json",
+  "onboardingMode": "InviteAndQr",
   "unlockMethods": [
     "passkey",
     "password"
   ],
-  "links": "disallow",
-  "features": {
-    "jobs": true
-  },
+  "links": "plain",
   "categories": [
     "Hiring",
     "Founders",
     "Mentorship",
     "Housing",
     "General"
-  ]
+  ],
+  "theme": {
+    "mode": "auto"
+  },
+  "genesis": {
+    "deployment_id": "community-v2",
+    "origin": "coord.proxeny.io/v2/community-v2",
+    "coord_checkpoint_pk": "61e7f1a8f25ed4284ee05b3a7dde60607e047d3bc59ba22df55f598302e8807a",
+    "admin_set": {
+      "members": [
+        {
+          "signing": {
+            "ed25519": "5dd58dd4f6c746f473bdbb7c7dbee26a4d5bce8b44a4146b5e5dee8aca528637",
+            "mldsa65": "7bd58cd4f031b2b9517d75ac67818a29939f1c7a07402ac25cf655694dafe4dceb66da42995ddb701760df7dc44e075aff723711f30af6bdda126b7a7c3d5af6b2977c921088d042496814a349decf777d749d28ba4802524650f7e088e5b5916d4c22c57310681bc481e86e2e6748befb5d321584b26a25092aa276d9c5dce07cee9f04f1605dc38b7c826d3caca151e576121f44f557c2183bb0d526b6d774ca15180be9c9b5d003e7f7dc8b508ee6c2b6b4d614b30e953f38c5fdaaa8d583141aa2c448d713ba0a78e4f8153f855b609bbcc59752967073806d6809e7a0725b713b113173bd5b072b3ed38361f1eec68b3ce76bda8ff3b5889930eae59530394da5ccfa3076fd5c59d45be3a80375f564dc4f495daa6ed10a722baedf42bcc45dd57e24fad326a5218d070b467eb0a2a9112b92d0f161298875c7a204d634256c84217d456ec2af62e646a56aeb6eaecdf9c914b570e889f0561ab81414575269424ae1b04d819819631f785328833ab556d148f245ff1feb93f6cf8d9b89cf0f984c143f033df1eb0c16348546fa8260ee887bafc8c756ff33fe1fa78314f35238b31b3d18cd239e824d5feb3f10959ed15a3bba4acac62d2ba63a3e88afc8b65940d1cf366c723a05ddbb38e2d1ce0624f31dc54d65bb758bfe1b7aa618e3c4cc7b936f5887058dac7b27b5158e82442ce2c36c8850362da15d8c321450a9934a746c0495dcbfca9d94ca59500697e5e10f419da5147284719e2b34592fad3b1a027a553a84e371de3f4dfd0554b09c0b55e325658872826944607f5832aed3dffdeee56ad79f6b872cc9b1bb1377a98b35bf8a88be05707c4c013283e987d59116f7af1aadb8411055a47015490fd008ff75e3f013a6460b3fdb9c86b0e422c63625aed33619ac61853eec39909c77edb5eef74967e6e7639b28e475ed9faa2a7eddd23b32c19993a68457c94c6d1f2ff30acdcc342f11e40da777a775c22b6266cc1769539c117a2a5301c745b4e69e5d6b1023fccf5f4812973979cb2ad458bb9c298671136393136cca5796b68aeef72d44c5223fb0fcb30c100b2e8d18e81927b145e62b0dcbcb558e22a35c6eb067eeb356404e14c8e964afed3d05c6f250e465ce5faecb7120b742973bd6c9e7f15f865b3aead897a70c7a6efa1c6639e5febecf59ceba56d28b01989e87cb0529ce7226606f4cc9cb2ef804803d44ee349342a924a53ddcbed4471b53ece5cfb9852e64571bfddae32da19c229744ed6fa7d47bb68dc22d8e3137bc87db4ce10e0818c8cd143b2cd25f424e3ab3a55d02dbe9642f71c0a3953aec01514f0d449fd929194a136618e2a734fe4781d761d80aeac8c0a97d0858e673f433423b9f022f4974e55afee62c67946c6b9de2392107398b23eb28112f827c534b5888a70aa96fb727c4f954ec165fd3f1cece5d39ffc9de6d85a4daffd057f2e273e0e89754c5404dee219549fa8841926d78215bd30334d16224325a87397220d2a1c279fa07e9077861ab77d4995fb104065acbf0dfabcc5582075ce35253d6857858c72032de647e662890152418b1c1373c5128a8d177ae809c7d6284798fb52250ccf231caed221d919891624634210706797c1e84c7977a92997fae25a5e10c744a49a035959a43eb966c38a27ecae6e55da8cee27622279d14918a33e79f5d3a45ee79a795113a5ad7ee68df2c1bce94e320ae2cde7ba921d821ff5f76bf605a458e38e2a39f326956c0aebf97860eb527a5f9ac33f814e129b76557fba7b33107f668cf0bae674bdc4e9f45201fdde6ff2c7826ccd78fb7d9768eb53de744fe96d4f9322dd044e75dec21ea6c89e0d2d64d7fd6d512d4503f9c85206ba36addba24992ba13683a8b7b67917bddd8fbcfddabffc23301f92ce0cbebe18882eb1c77213e5ed6a7478bf473cb0836588d18c8ec528ce56b2a41a05b421d53ea058c23b2e490249bac1d04efb4bc7eb33e3268e274fc92b7d1b5836e4cfe484807c67bae8af87421a7df6621d65351cad45cb1427449853daf13507cfd638d990c81ed6f2816294bd3917686349bb601ada44025b36b482b9d3aa16d23895d5ee9d81099b152b2a91b4f76d6947cd7f0c286c55afc32e1479063368d6a17646924de874dac2d7e63dce05f35ebfa2596b3d57bd1e4e18733f7958d7a40fc1cc3c35247d6fd48f1f59e57a3bf190e548c3cad4d924fbca026f55770899fe57845b8b6eb0e55f634391dd8e29c044574e2078e508d5f792f068cba7162f4255d23a11a248c25bb97788fff1f7bc95404ea04133ded1495b90378cdc27a3772b3ca83acf6fb04f9991d04cb41534f1264b12e8f77b5c91fed1c6cff83bd8cc455f068f9f7af07e5e53c6aebbd513a189e4b66832e488bc4aa2c61bf0419fb059b683751880cf4c9b06407b6acadc6143e62222db0823d46b1d9dd98ee51936cb165b351a0c6d2f79abb9a3e2ee5973dbd23c8adb7ba237fc744fb7cc45b6f59879141b34e59c9374adf24a3baec65cd8f5d924c640f7348975d9026fdc7279a2d7be22d3ea5a5c43865febb69544899af9668bee103b4e8d37a25c89a1c03b277d5937d73a258ab37c79cb9774e1daf066dfe178502680c2ff29e178ecdc1e40f6d2d0c48df19003afb15151288f84e77abe1d5129e3f415a16e1e3e9f62cda4cd37de1ca8becc4a4243e3a4b4bf0dd5fc0bc5c7977ed652273e542e4dd0e9a06a19169a9149f195605fa5e207246f35"
+          },
+          "admin_kem_pub": "ZUxtaQMn+hpW2qYeyyWndtt1uFCWz9R9e8stugsT1ELBkQM2ZBFJPywDuCLFOwRutJVfirkcU9qNucl2iAJARodO2YGR68aVu2U9TQUTdMG1IcsOdlrMtBwr/PxEsmFcYgdEdLZtqeIXqtsJLtxOsZUkKxbEJ8q3cqswf8YxjPGyrBMlg0OmRghD7ZHNmriQocFtPmADpETFpneoBLlZ5liXe9RqqpzIWqOSvvNbIslOE+CpTUkU3JWDdFEvRZinOlUIwZNtljdyrJSt3jZRK0hCF0uFIuaS9yBKtNc2gpIXQWLP5fh2vgMPJec0blaN0fuNxtsf0yZ4NGUbCafAEfBzyaRLKktXciYbPvomKnbKL+tIlIkzjdSLixg3kEaY+Zq/m7aIOJF+nTF/B6mxcnrAKph2oUC/lmO8neqfUeyFuTQzNQrFoBgef2Rsl8OltJR+gPCtPpIedxEJ3AGM+2i87USlLUUM1PJSjTxPatWkQICLc9N4R1wpLhFwA5YmOEPIq7WrF+OaimhVfekrSWVNfFHLsCkA9JEAgSY3xpQDbnK1WqxJdrHFwSbO1qIpjRIiWlgSJelDLofOGwNXxacu9csOnEcd7zg9zXcohtKXYwWSy/YCCvuPq+x6t/Kw+Eli6KeMAJ2bY/fCp7q8ybQS9ygN+YMatbAlS5xb93oC36ZBdCqoNThXt9YKZNYqV1S57VpxjJBj9/Ega1CsfwdH3uK4XFVaT/NQmAlXVsxFfSgxsJAWo/FiQ8YJ3udrbRzFakFv1Gc3kSou+lu/m+FULQoCzQZVS6JxICxhwQTBASirfolUMGmSqps1l9i9X5xCjClUpBsbQCcKefFKxHNh17SpW+w0pQG0/STIVmMuPJUF01EgiJLI9ZmS6mceA2OT5aKhxyzGoQjHeIpxyXY/juSCA7AhpHdqrSGmqZgrwcsUinQr8MQY5iAJ1ol/cuV3yLwA7dEu+9hsCah4bxR0SUNIhrG/gEeLqmCAnXtUqhHMelVV+XugxnYH6AiA/GGU2irJISOk9HqUFoyIbViO3nUMpwVeChqKwSp22idoI2x7VPSaqxKJhqcaNxCAMFi0oFdBsLcStvc+CuOFr7tedcjJddIg/XuM7wQ8iLQJPlETZWYFT4pMvYu6+sR5aGVg7BpnCDZluFVgAYBJhmSPl3Oi3NBsQbHBYIM4AVx5GkyWVhcP0SGcGISfKGoeoVReBtd6EHmADATQ/2GBNCKzJoeQtac0j4gf0gk9gEdlF9CcTXBQ4oECuLOVYNtlPAkcljdtDkoJvoZOaPkuGvUl5kSfPvu1b6VvzNG4NPFmiHBwFeQxa5jI3jlSxtmr80pdbiVVbTFzGBaE9fOCn7JVB5ZKCgs8HPDAFPhuS7IdGDhQcfIpNfRbe5pSU3APX1pj9JIqs8pexrVZhJExa0FG6Cl8t2SAHcY0kcdLspaft1tfFxVezFOIlbRLVGnEm9SOhrsLHQd3ZMSn21GaD0M06IRJX1GyQ1YYoJerb5czcuIECvK2tRZ3qzWgKOeCPIot41TuCMC8bhIGFLY2e2qdIFLY+clDTaDgpQ3mUTK7BBlJffVaXW7d4CuCNYWi0l1AJA8xmx7XFuYq925Kbw=="
+        }
+      ],
+      "threshold_m": "1",
+      "admin_notes_key_version": "1",
+      "admin_notes_key_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "policy": {
+      "mod_ban_cap": "5",
+      "mod_hide_cap": "20",
+      "mod_mute_cap": "10",
+      "pow_bits_default": "18",
+      "mod_badge_cap": "5",
+      "recovery_lock_secs": "86400",
+      "open_epoch_lead_secs_min": "0",
+      "open_epoch_lead_secs_max": "604800"
+    },
+    "witnesses": {
+      "witnesses": [],
+      "threshold_k": "0"
+    },
+    "transport_mode": "Direct",
+    "recovery_root_pk": null,
+    "initial_epoch": "1",
+    "directory": [
+      "20249995295962346880865742895447727485187711470462100849343888466184074194153"
+    ],
+    "bans": [],
+    "verifying_key_digests": [
+      "ec1e02b38c6a4a3c2f650b6a5faa79d9fd61782307a8086a06b6192b4e2f7665",
+      "ada4d66923e78899c05f6fca72d47004edfb8e7e9f8428a62686003dbecb6d07",
+      "1853ce47d410de7164c4d131d5a32fa036a51a9b56a19d6def0b339f1327b2c0"
+    ]
+  },
+  "anchor": {
+    "origin": "coord.proxeny.io/v2/community-v2",
+    "coord_checkpoint_pk": "61e7f1a8f25ed4284ee05b3a7dde60607e047d3bc59ba22df55f598302e8807a",
+    "witnesses": [],
+    "threshold_k": "0",
+    "trust_mode": "unwitnessed_static",
+    "relation": "initial"
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "name": "Community PoC",
-  "short_name": "Community PoC",
+  "name": "Proxeny Community",
+  "short_name": "Proxeny Community",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
