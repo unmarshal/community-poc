@@ -2,7 +2,7 @@
 // Every in-scope navigation serves the verified pinned shell, headers are rebuilt from
 // a fixed Content-Type allowlist, and unpinned ./artifacts/ URLs fail closed (503).
 // Dynamic config (community.json, bootstrap.json) and API routes stay strictly network-only.
-const SHELL = 'proxeny-shell-efa38809';
+const SHELL = 'proxeny-shell-b2ff1128';
 const ZK_CACHE = 'proxeny-zk-v1';
 const KEEP_CACHES = new Set([SHELL, ZK_CACHE]);
 
@@ -28,7 +28,7 @@ const RAW_SHELL_ENTRIES = {
     "contentType": "application/manifest+json"
   },
   "./member.js": {
-    "sha256": "d33127b0125d7def926941460c30edf6f0d75165f08b3d2af1c52ad11c16bae2",
+    "sha256": "ef0897bb98e5b7b95fc62283b8eede343d9224075dd9f8d41f33d3b60652b7a0",
     "contentType": "text/javascript; charset=utf-8"
   },
   "./proxeny-core-wasm-a48d9468a1b1dfb2.wasm": {
