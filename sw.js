@@ -2,7 +2,7 @@
 // Every in-scope navigation serves the verified pinned shell, headers are rebuilt from
 // a fixed Content-Type allowlist, and unpinned ./artifacts/ URLs fail closed (503).
 // Dynamic config (community.json, bootstrap.json) and API routes stay strictly network-only.
-const SHELL = 'proxeny-shell-b2ff1128';
+const SHELL = 'proxeny-shell-65f2768e';
 const ZK_CACHE = 'proxeny-zk-v1';
 const KEEP_CACHES = new Set([SHELL, ZK_CACHE]);
 
@@ -28,7 +28,7 @@ const RAW_SHELL_ENTRIES = {
     "contentType": "application/manifest+json"
   },
   "./member.js": {
-    "sha256": "ef0897bb98e5b7b95fc62283b8eede343d9224075dd9f8d41f33d3b60652b7a0",
+    "sha256": "b49f3f1ca4cb8027efb506fddb60e664a41f1ef571f75d9b31c9e1fb80f92f37",
     "contentType": "text/javascript; charset=utf-8"
   },
   "./proxeny-core-wasm-a48d9468a1b1dfb2.wasm": {
@@ -36,7 +36,7 @@ const RAW_SHELL_ENTRIES = {
     "contentType": "application/wasm"
   },
   "./style.css": {
-    "sha256": "7a566c7099f1bd3d506dea56460e6a26a4d0d407ddc2e006290d5b2b9f50e02e",
+    "sha256": "b2d991159d1a008fd9d877224b1f2bf8dfc2e540b4f7d0f39a66d85f5adff8f4",
     "contentType": "text/css; charset=utf-8"
   },
   "./theme/fonts/ibm-plex-mono-400.woff2": {
